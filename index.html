@@ -162,7 +162,7 @@ const d0=id=>byId[id].name;
 function renderMenu(){
   const m=$("#menu"),st=m.scrollTop;
   m.innerHTML=`<div class="hello"><small>${GREET} · ${DATE}</small><h1>What's for ${MEAL}?</h1></div>
-  <div class="hero"><button class="open" data-open="${PICK.id}" aria-label="${PICK.name}" style="position:absolute;inset:0">${pic(PICK)}</button><div class="cap"><span class="tag">Tonight's pick</span><b>${PICK.name}</b><span class="m">${catName(PICK.cat)} · ${PICK.min} min</span></div><div class="ctl">${ctl(PICK.id)}</div></div>
+  <div class="hero"><button class="open" data-open="${PICK.id}" aria-label="${PICK.name}" style="position:absolute;inset:0">${pic(PICK)}</button><div class="cap"><span class="tag">Today's pick</span><b>${PICK.name}</b><span class="m">${catName(PICK.cat)} · ${PICK.min} min</span></div><div class="ctl">${ctl(PICK.id)}</div></div>
   <div class="chips" id="chips">${CATS.map(([c,t])=>`<button data-cat="${c}">${t}</button>`).join("")}</div>`+
   CATS.map(([c,t])=>{const ds=D.filter(d=>d.cat==c);return `<h3 id="c-${c}">${t}<small>${ds.length} dishes</small></h3><div class="grid">`+ds.map(d=>`<div class="card"><div class="ph"><button class="open" data-open="${d.id}" aria-label="${d.name}">${pic(d)}</button><div class="ctl">${ctl(d.id)}</div></div><button class="open2" data-open="${d.id}"><b>${d.name}</b><span class="meta">${meta(d)}</span></button></div>`).join("")+`</div>`}).join("")+
   `<details class="cred"><summary>Photo credits</summary><p>Photos from Wikimedia Commons, used under their licenses.</p><ul>${CREDITS.map(c=>`<li>${esc(c.dish)}: <a href="https://commons.wikimedia.org/wiki/${encodeURIComponent(c.file.replace(/ /g,"_"))}">${esc(c.by||"Unknown")}</a>, ${esc(c.lic)}</li>`).join("")}</ul></details>`;
