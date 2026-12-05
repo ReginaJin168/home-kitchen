@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Home Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: warm and calm, like a small neighbourhood restaurant's menu app
+   IDEA: a photo menu — the food is the colour, everything else stays quiet
+   PICTURE: tonight's pick as a large photo card, then a two-column grid of square dish photos
+   COLOUR and TYPE: warm off-white ground, white cards, near-black ink, one muted paprika accent; Plus Jakarta Sans
+   LAYOUT: phone only — segmented tabs, greeting, hero card, sticky category chips, photo grid, floating bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f5f2,#121110);--card:light-dark(#fff,#1c1b19);--ink:light-dark(#1b1a18,#f3f1ec);--mut:light-dark(#8c8780,#958f87);
+--line:light-dark(#ebe7e1,#2a2826);--acc:light-dark(#c4532e,#e07a55);--accs:light-dark(#fbeee8,#3a2219);
+--sh:0 1px 2px rgba(40,30,20,.05),0 6px 18px rgba(40,30,20,.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,"Helvetica Neue",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+#app{height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;position:relative}
+.top{padding:calc(env(safe-area-inset-top) + 12px) 20px 10px;display:flex;justify-content:center}
+.seg{display:flex;background:light-dark(#ece8e2,#232120);border-radius:14px;padding:4px;width:100%;max-width:300px}
+.seg button{flex:1;height:38px;border-radius:10px;font-weight:600;font-size:14px;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s,color .2s}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg i{font-style:normal;font-size:11px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:9px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
+.pane{flex:1;min-height:0;overflow-y:auto;position:relative;padding-bottom:120px}
+.hello{padding:14px 20px 0}
+.hello small{color:var(--mut);font-size:13px;font-weight:500}
+.hello h1{margin:2px 0 0;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+.hero{margin:18px 20px 4px;border-radius:24px;overflow:hidden;position:relative;aspect-ratio:16/11;box-shadow:var(--sh);display:block;width:calc(100% - 40px);text-align:left;color:#fff}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.66))}
+.hero .cap{position:absolute;left:18px;right:70px;bottom:16px;z-index:1}
+.hero .tag{display:inline-block;font-size:11px;font-weight:700;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:4px 10px;border-radius:20px;margin-bottom:8px}
+.hero b{display:block;font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.hero span.m{font-size:13px;opacity:.85}
+.hero .ctl{position:absolute;right:14px;bottom:14px;z-index:2}
+.chips{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;gap:8px;padding:14px 20px 10px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:36px;padding:0 16px;border-radius:18px;font-size:13px;font-weight:600;color:var(--mut);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.chips button.on{background:var(--ink);color:var(--bg);box-shadow:none}
+h3{margin:0;padding:14px 20px 10px;font-size:18px;font-weight:700;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline}
+h3 small{font-size:12px;font-weight:500;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:0 20px 8px}
+.card{display:flex;flex-direction:column;gap:8px}
+.ph{position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:var(--line);box-shadow:var(--sh)}
+.ph>button.open{position:absolute;inset:0}
+.ph .ctl{position:absolute;right:8px;bottom:8px}
+.card .open2{text-align:left;display:flex;flex-direction:column;gap:2px}
+.card b{font-size:15px;font-weight:700;line-height:1.25;letter-spacing:-.005em}
+.meta{font-size:12px;color:var(--mut);font-weight:500;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hot{color:var(--acc);font-weight:600;display:inline-flex;align-items:center;gap:3px}
+.hot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+/* add control */
+.add{width:38px;height:38px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18);position:relative}
+.add::after,.qty button::after{content:"";position:absolute;inset:-4px}
+.add svg,.qty svg{width:14px;height:14px}
+.qty{display:flex;align-items:center;height:38px;border-radius:19px;background:var(--ink);color:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.qty button{width:36px;height:38px;display:grid;place-items:center;position:relative}
+.qty span{min-width:14px;text-align:center;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.pop{animation:pop .3s}@keyframes pop{50%{transform:scale(1.12)}}
+/* bar */
+.bar{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 14px);height:62px;border-radius:31px;background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:12px;padding:0 8px 0 10px;z-index:5;box-shadow:0 12px 32px rgba(20,15,10,.28);transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.bar.off{transform:translateY(24px);opacity:0;pointer-events:none}
+.stack{display:flex}.stack span{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid var(--ink);margin-left:-12px;background:var(--line)}.stack span:first-child{margin-left:0}
+.bar .t{flex:1;font-size:14px;font-weight:600;text-align:left}.bar .t small{display:block;font-size:12px;opacity:.6;font-weight:500}
+.bar .go{height:46px;padding:0 20px;border-radius:23px;background:var(--bg);color:var(--ink);font-weight:700;font-size:14px;display:grid;place-items:center}
+/* today */
+.tday{padding:14px 20px 0}
+.summary{margin-top:16px;background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:6px 16px}
+.row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .th{flex:none;width:58px;height:58px;border-radius:16px;overflow:hidden;background:var(--line)}
+.row .nm{flex:1}.row .nm b{display:block;font-weight:700;font-size:15px;line-height:1.3}.row .nm small{color:var(--mut);font-size:12px;font-weight:500}
+.x{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mut);background:var(--bg);position:relative}.x::after{content:"";position:absolute;inset:-4px}
+.x svg{width:12px;height:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:var(--sh)}
+.stat b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}.stat small{color:var(--mut);font-size:12px;font-weight:500}
+.lnk{display:block;margin:18px auto 0;height:44px;font-size:13px;font-weight:600;color:var(--mut)}
+.empty{text-align:center;padding:30px 30px 0}
+.empty .pl{width:150px;height:150px;border-radius:50%;overflow:hidden;margin:20px auto 22px;box-shadow:var(--sh)}
+.empty p{color:var(--mut);margin:6px 0 22px}
+.btn{height:52px;border-radius:26px;padding:0 26px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.wide{flex:1}
+.note{color:var(--mut);font-size:12px;text-align:center;margin-top:20px}
+.cred{margin:26px 20px 0;font-size:12px;color:var(--mut)}.cred summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.cred ul{padding-left:16px;margin:4px 0}.cred a{color:inherit}
+/* sheets */
+.mask{position:absolute;inset:0;background:rgba(15,10,5,.4);opacity:0;pointer-events:none;transition:opacity .25s;z-index:8}
+.mask.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:90%;background:var(--card);border-radius:28px 28px 0 0;z-index:9;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);overflow:hidden}
+.sheet.on{transform:none}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:10px auto 0}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 4px}
+.sh b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.sh button{height:44px;font-size:13px;font-weight:600;color:var(--mut)}
+.sb{overflow-y:auto;padding:0 20px 12px}
+.sf{display:flex;gap:10px;padding:12px 20px 18px;align-items:center}
+.big{position:relative;aspect-ratio:4/3;background:var(--line)}
+.big .close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);color:#1b1a18;display:grid;place-items:center}
+.big .close svg{width:12px;height:12px}
+.dt{padding:18px 20px 6px}
+.dt h2{margin:0 0 6px;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.dt p{margin:10px 0 0;color:var(--mut);font-size:15px}
+.dt .own{margin-top:8px;height:44px;font-size:13px;font-weight:600;color:var(--mut);text-decoration:underline;text-underline-offset:3px;margin-right:14px}
+.toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translate(-50%,-8px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.22s;z-index:20;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.sheet,.mask,.bar,.toast,.seg button{transition:none}.pop{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><div class="seg" role="tablist"><button class="on" id="tMenu" role="tab">Menu</button><button id="tToday" role="tab">Today <i id="tcount" hidden></i></button></div></div>
+  <div class="pane" id="menu"></div>
+  <div class="pane" id="today" hidden></div>
+  <button class="bar off" id="bar"><div class="stack" id="stack"></div><div class="t" id="barT"></div><div class="go">Review</div></button>
+
+  <div class="mask" id="mask"></div>
+  <section class="sheet" id="cartSheet" aria-label="Review">
+    <div class="grab"></div>
+    <div class="sh"><b>Your picks</b><button id="clr">Clear all</button></div>
+    <div class="sb"><div id="cartList"></div></div>
+    <div class="sf"><button class="btn ghost" id="back">Back</button><button class="btn wide" id="confirm">Add to today's menu</button></div>
+  </section>
+  <section class="sheet" id="dishSheet" aria-label="Dish"></section>
+  <input type="file" id="file" accept="image/*" hidden>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+{
+const CATS=[["hn","Hunan"],["rw","Ribs & wings"],["jc","Classics"],["veg","Veggies"],["soup","Soups"],["main","Rice & noodles"]];
+const D=[{"id": "xcr", "cat": "hn", "name": "Hunan Chili Pork", "desc": "Hunan's ultimate rice dish. Pork fried till the fat renders, green peppers blistered.", "spice": 2, "min": 15}, {"id": "xcnr", "cat": "hn", "name": "Hunan Stir-Fried Beef", "desc": "Tender beef slices with bird's-eye chilies and cilantro, flash-fried.", "spice": 3, "min": 15}, {"id": "djyk", "cat": "hn", "name": "Steamed Fish Head with Chopped Chili", "desc": "A Hunan classic: fish head buried in chopped red chili and steamed.", "spice": 3, "min": 25}, {"id": "ldj", "cat": "hn", "name": "Smashed Chili & Century Egg", "desc": "Charred green peppers pounded and tossed with century eggs.", "spice": 2, "min": 15}, {"id": "sgdf", "cat": "hn", "name": "Crispy Tofu Pot", "desc": "Golden fried tofu simmered with chilies in a sizzling pot.", "spice": 2, "min": 20}, {"id": "hsg", "cat": "rw", "name": "Braised Spare Ribs", "desc": "Ribs slow-braised in soy and rock sugar until tender. Great over rice.", "spice": 0, "min": 50}, {"id": "sxpg", "cat": "rw", "name": "Garlic Ribs", "desc": "Marinated in lots of garlic, then fried golden and crisp.", "spice": 0, "min": 35}, {"id": "jyg", "cat": "rw", "name": "Salt & Pepper Ribs", "desc": "Crispy fried ribs tossed with salt, pepper, garlic and chili.", "spice": 1, "min": 30}, {"id": "fzpg", "cat": "rw", "name": "Steamed Ribs with Black Bean", "desc": "Cantonese dim sum style: ribs steamed with fermented black beans and garlic.", "spice": 0, "min": 30}, {"id": "mzjc", "cat": "rw", "name": "Honey Glazed Wings", "desc": "Oven-roasted wings with a sticky honey and soy glaze.", "spice": 0, "min": 35}, {"id": "hsjc", "cat": "rw", "name": "Soy-Braised Chicken Wings", "desc": "Wings braised in soy sauce, ginger and a little sugar. Deep and savory.", "spice": 0, "min": 30}, {"id": "zjc", "cat": "rw", "name": "Crispy Fried Wings", "desc": "Seasoned wings fried until the skin crackles.", "spice": 0, "min": 25}, {"id": "lzj", "cat": "rw", "name": "Chongqing Chili Chicken", "desc": "Crispy chicken bites hidden in a pile of dried chilies and Sichuan pepper.", "spice": 3, "min": 30}, {"id": "fqcd", "cat": "jc", "name": "Tomato & Egg Stir-Fry", "desc": "China's favorite home dish. Sweet, tangy and saucy.", "spice": 0, "min": 10}, {"id": "frzd", "cat": "jc", "name": "Silky Steamed Egg", "desc": "Smooth as pudding, finished with soy sauce and scallions.", "spice": 0, "min": 15}, {"id": "hsr", "cat": "jc", "name": "Red-Braised Pork Belly", "desc": "Rich, glossy and melt-in-your-mouth. Spoon the sauce over rice.", "spice": 0, "min": 60}, {"id": "kljc", "cat": "rw", "name": "Coca-Cola Chicken Wings", "desc": "The kids' favorite. Sweet, sticky and shiny.", "spice": 0, "min": 30}, {"id": "yxrs", "cat": "jc", "name": "Yu-Xiang Shredded Pork", "desc": "Sweet, sour and a little spicy, with wood ear mushroom.", "spice": 1, "min": 15}, {"id": "mpdf", "cat": "jc", "name": "Mapo Tofu", "desc": "Numbing, spicy and silky. Best spooned over rice.", "spice": 2, "min": 15}, {"id": "kp", "cat": "jc", "name": "Kung Pao Chicken", "desc": "Diced chicken, peanuts, scallions and dried chili.", "spice": 1, "min": 15}, {"id": "hgr", "cat": "jc", "name": "Twice-Cooked Pork", "desc": "Pork belly slices stir-fried with leeks and bean paste.", "spice": 1, "min": 20}, {"id": "tcpg", "cat": "jc", "name": "Sweet & Sour Pork", "desc": "Crisp outside, tender inside, in a bright sweet-sour glaze.", "spice": 0, "min": 30}, {"id": "dsx", "cat": "veg", "name": "Eggplant, Potato & Pepper", "desc": "A northern classic in a savory garlic sauce.", "spice": 0, "min": 20}, {"id": "phg", "cat": "veg", "name": "Smashed Cucumber Salad", "desc": "Garlic, black vinegar and a little chili oil.", "spice": 1, "min": 5}, {"id": "bok", "cat": "veg", "name": "Garlic Greens", "desc": "Seasonal greens flash-fried with garlic.", "spice": 0, "min": 8}, {"id": "fqdh", "cat": "soup", "name": "Tomato Egg Drop Soup", "desc": "Light, tangy broth with silky egg ribbons.", "spice": 0, "min": 10}, {"id": "sls", "cat": "soup", "name": "Hot & Sour Soup", "desc": "Tofu, egg and mushrooms in a peppery, tangy broth.", "spice": 1, "min": 15}, {"id": "dgwz", "cat": "soup", "name": "Winter Melon Soup", "desc": "A clear, gentle soup with winter melon and shrimp.", "spice": 0, "min": 30}, {"id": "mf", "cat": "main", "name": "Steamed Rice", "desc": "Fluffy white rice, by the bowl.", "spice": 0, "min": 30}, {"id": "dcf", "cat": "main", "name": "Egg Fried Rice", "desc": "Every grain separate, with egg and scallions.", "spice": 0, "min": 10}, {"id": "cymm", "cat": "main", "name": "Scallion Oil Noodles", "desc": "Toasty scallion oil tossed with soy sauce.", "spice": 0, "min": 12}];
+const CREDITS=[{"dish": "Hunan Chili Pork", "file": "File:Nongjia Xiaochaorou at Xiangdu Xiangwei Restaurant, Beijing (20240125114913).jpg", "lic": "CC BY-SA 4.0", "by": "N509FZ"}, {"dish": "Hunan Stir-Fried Beef", "file": "File:湘菜馆之小炒黄牛肉.jpg", "lic": "CC BY-SA 4.0", "by": "Liuxingy"}, {"dish": "Steamed Fish Head with Chopped Chili", "file": "File:Hunan cuisine, steamed fish head in chili sauce.jpg", "lic": "CC0", "by": "Steamed fish head in chili sauce"}, {"dish": "Smashed Chili & Century Egg", "file": "File:Lei Lajiao Pidan at Xiangzhongyuan Hunan Cuisine, Beijing (20240127103613).jpg", "lic": "CC BY-SA 4.0", "by": "N509FZ"}, {"dish": "Crispy Tofu Pot", "file": "File:湘菜馆之石锅脆皮豆腐.jpg", "lic": "CC BY-SA 4.0", "by": "Liuxingy"}, {"dish": "Braised Spare Ribs", "file": "File:红烧排骨 Braised Pork Ribs - Dainty Sichuan (2283778476).jpg", "lic": "CC BY-SA 2.0", "by": "Alpha from Melbourne, Australia"}, {"dish": "Garlic Ribs", "file": "File:Freshippo finger-licking garlic bones.jpg", "lic": "CC0", "by": "Fumikas Sagisavas"}, {"dish": "Salt & Pepper Ribs", "file": "File:SaltnPepperrib.jpg", "lic": "Public domain", "by": "Benjwong"}, {"dish": "Steamed Ribs with Black Bean", "file": "File:HK Food Douchi Pork Ribs Rice A.jpg", "lic": "CC BY-SA 3.0", "by": "Mcmcsumg"}, {"dish": "Honey Glazed Wings", "file": "File:Honey chicken wings (6630284309).jpg", "lic": "CC BY 2.0", "by": "jeffreyw"}, {"dish": "Soy-Braised Chicken Wings", "file": "File:Chicken wings with honey-garlic sauce.jpg", "lic": "CC BY-SA 2.0", "by": "Alpha from Melbourne, Australia"}, {"dish": "Crispy Fried Wings", "file": "File:Home-Made-Fried-Chicken-Wings-2008.jpg", "lic": "CC BY-SA 3.0", "by": "Kham Tran - www.khamtran.com"}, {"dish": "Chongqing Chili Chicken", "file": "File:Laziji 辣子鸡.jpg", "lic": "CC0", "by": "Suginami"}, {"dish": "Tomato & Egg Stir-Fry", "file": "File:Hunan cuisine, stir-fried tomato with eggs.jpg", "lic": "CC BY 3.0", "by": "Huangdan2060"}, {"dish": "Silky Steamed Egg", "file": "File:ChineseSteamedEgg.jpg", "lic": "CC BY-SA 2.0", "by": "Tam3415 from (optional)"}, {"dish": "Red-Braised Pork Belly", "file": "File:Red braised pork belly 红烧肉 hóngshāoròu 23 January 2025 Filipinas4.jpg", "lic": "CC BY-SA 4.0", "by": ""}, {"dish": "Coca-Cola Chicken Wings", "file": "File:Chicken Wings in Coca Cola Sauce.jpg", "lic": "CC BY-SA 2.0", "by": "Alpha from Melbourne, Australia"}, {"dish": "Yu-Xiang Shredded Pork", "file": "File:鱼香肉丝.jpg", "lic": "CC BY-SA 3.0", "by": "Дмитрий Журавлев (dejur)"}, {"dish": "Mapo Tofu", "file": "File:Authentic Mapo Tofu.jpg", "lic": "CC BY-SA 4.0", "by": "Sichuanfoodlover"}, {"dish": "Kung Pao Chicken", "file": "File:Kung Pao Chicken at Yujiayan Restaurant (20230510123120).jpg", "lic": "CC BY-SA 4.0", "by": "N509FZ"}, {"dish": "Twice-Cooked Pork", "file": "File:Twice-cooked Pork 回锅肉 (1648213963).jpg", "lic": "CC BY-SA 2.0", "by": "Alpha from Melbourne, Australia"}, {"dish": "Sweet & Sour Pork", "file": "File:糖醋排骨.JPG", "lic": "CC BY-SA 3.0", "by": "施雅敏"}, {"dish": "Eggplant, Potato & Pepper", "file": "File:Di san xian (home-made).jpg", "lic": "CC BY 3.0", "by": "1700-talet"}, {"dish": "Smashed Cucumber Salad", "file": "File:Pai huang gua.jpg", "lic": "CC BY 2.0", "by": "John"}, {"dish": "Garlic Greens", "file": "File:Bok Choy Delight (2782704581).jpg", "lic": "CC0", "by": "cogdogblog"}, {"dish": "Tomato Egg Drop Soup", "file": "File:Tomato and egg soup.jpg", "lic": "CC BY 3.0", "by": "NNU-10-HanRongrong"}, {"dish": "Hot & Sour Soup", "file": "File:Hot-and-Sour-Soup-Bowl.jpg", "lic": "Public domain", "by": "Evan-Amos"}, {"dish": "Winter Melon Soup", "file": "File:Winter melon soup in home.jpg", "lic": "CC BY-SA 4.0", "by": "Peachyeung316"}, {"dish": "Steamed Rice", "file": "File:Steamed rice in bowl 01.jpg", "lic": "CC0", "by": "Anna Frodesiak"}, {"dish": "Egg Fried Rice", "file": "File:Egg Fried Rice.jpg", "lic": "CC BY-SA 4.0", "by": "Gaurav Dhwaj Khadka"}, {"dish": "Scallion Oil Noodles", "file": "File:葱花葱油拌面.jpg", "lic": "CC0", "by": "Suginami"}];
+
+const byId=Object.fromEntries(D.map(d=>[d.id,d]));
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const now=new Date(),KEY=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+const hr=now.getHours(),GREET=hr<11?"Good morning":hr<17?"Good afternoon":"Good evening",MEAL=hr<11?"breakfast":hr<15?"lunch":"dinner";
+const DATE=now.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+const PLUS='<svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+MINUS='<svg viewBox="0 0 14 14"><path d="M1.5 7h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+X='<svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const clean=o=>{const r={};for(const k in o){const n=Math.floor(+o[k]);if(byId[k]&&n>0)r[k]=Math.min(n,20)}return r};
+let cart=clean(ls.get("hk.cart",{})),day=clean(ls.get("hk.day."+KEY,{})),photos={},db=null,assets=null,live=false;
+const PICKS=D.filter(d=>d.cat!="main"),dayNum=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5),PICK=PICKS[dayNum%PICKS.length];
+const count=o=>Object.values(o).reduce((s,n)=>s+n,0);
+const catName=c=>CATS.find(x=>x[0]==c)[1];
+function pic(d){const a=photos[d.id];return `<img src="${typeof a=="string"&&/^[\w.-]+$/.test(a)?"/_blob/"+a:"img/"+d.id+".jpg"}" alt="${d.name}" loading="lazy">`}
+const meta=d=>`<span>${d.min} min</span>${d.spice?`<span class="hot">${["","Mild heat","Spicy","Very spicy"][d.spice]}</span>`:""}`;
+function ctl(id){const n=cart[id]||0;return n?`<div class="qty"><button data-dec="${id}" aria-label="Remove one">${MINUS}</button><span>${n}</span><button data-inc="${id}" aria-label="Add one">${PLUS}</button></div>`:`<button class="add" data-inc="${id}" aria-label="Add ${d0(id)}">${PLUS}</button>`}
+const d0=id=>byId[id].name;
+
+function renderMenu(){
+  const m=$("#menu"),st=m.scrollTop;
+  m.innerHTML=`<div class="hello"><small>${GREET} · ${DATE}</small><h1>What's for ${MEAL}?</h1></div>
+  <div class="hero"><button class="open" data-open="${PICK.id}" aria-label="${PICK.name}" style="position:absolute;inset:0">${pic(PICK)}</button><div class="cap"><span class="tag">Tonight's pick</span><b>${PICK.name}</b><span class="m">${catName(PICK.cat)} · ${PICK.min} min</span></div><div class="ctl">${ctl(PICK.id)}</div></div>
+  <div class="chips" id="chips">${CATS.map(([c,t])=>`<button data-cat="${c}">${t}</button>`).join("")}</div>`+
+  CATS.map(([c,t])=>{const ds=D.filter(d=>d.cat==c);return `<h3 id="c-${c}">${t}<small>${ds.length} dishes</small></h3><div class="grid">`+ds.map(d=>`<div class="card"><div class="ph"><button class="open" data-open="${d.id}" aria-label="${d.name}">${pic(d)}</button><div class="ctl">${ctl(d.id)}</div></div><button class="open2" data-open="${d.id}"><b>${d.name}</b><span class="meta">${meta(d)}</span></button></div>`).join("")+`</div>`}).join("")+
+  `<details class="cred"><summary>Photo credits</summary><p>Photos from Wikimedia Commons, used under their licenses.</p><ul>${CREDITS.map(c=>`<li>${esc(c.dish)}: <a href="https://commons.wikimedia.org/wiki/${encodeURIComponent(c.file.replace(/ /g,"_"))}">${esc(c.by||"Unknown")}</a>, ${esc(c.lic)}</li>`).join("")}</ul></details>`;
+  m.scrollTop=st;
+  const ks=Object.keys(cart),n=count(cart);
+  $("#bar").classList.toggle("off",!n);
+  $("#stack").innerHTML=ks.slice(0,3).map(k=>`<span>${pic(byId[k])}</span>`).join("");
+  $("#barT").innerHTML=n?`${n} dish${n>1?"es":""} picked<small>${ks.slice(0,2).map(k=>byId[k].name).join(", ")}${ks.length>2?"…":""}</small>`:"";
+  $("#cartList").innerHTML=ks.map(k=>`<div class="row"><div class="th">${pic(byId[k])}</div><div class="nm"><b>${byId[k].name}</b><small>${catName(byId[k].cat)}</small></div>${ctl(k)}</div>`).join("")||`<p class="note">Nothing picked yet</p>`;
+  ls.set("hk.cart",cart);spy();
+}
+function renderToday(){
+  const ks=Object.keys(day),n=count(day);
+  $("#tcount").hidden=!n;$("#tcount").textContent=n;
+  const t=$("#today");
+  if(!ks.length){t.innerHTML=`<div class="tday"><div class="hello" style="padding:0"><small>${DATE}</small><h1>Today's menu</h1></div></div><div class="empty"><div class="pl">${pic(byId.mf)}</div><b>Nothing planned yet</b><p>Pick a few dishes and add them to today's menu.</p><button class="btn" id="goMenu">Browse the menu</button></div>`}
+  else{
+    const longest=Math.max(...ks.map(k=>byId[k].min)),spicy=ks.filter(k=>byId[k].spice>=2).length;
+    t.innerHTML=`<div class="tday"><div class="hello" style="padding:0"><small>${DATE}</small><h1>Today's menu</h1></div>
+    <div class="stats"><div class="stat"><b>${ks.length}</b><small>dish${ks.length>1?"es":""}</small></div><div class="stat"><b>${n}</b><small>serving${n>1?"s":""}</small></div><div class="stat"><b>~${longest}</b><small>min to cook</small></div></div>
+    <div class="summary">${ks.map(k=>{const d=byId[k];return `<div class="row"><button class="th" data-open="${k}" aria-label="${d.name}">${pic(d)}</button><div class="nm"><b>${d.name}${day[k]>1?` <span style="color:var(--mut);font-weight:600">×${day[k]}</span>`:""}</b><small>${catName(d.cat)} · ${d.min} min${d.spice>=2?" · spicy":""}</small></div><button class="x" data-rm="${k}" aria-label="Remove ${d.name}">${X}</button></div>`}).join("")}</div>
+    <button class="lnk" id="goMenu">+ Add more dishes</button><button class="lnk" id="clearDay" style="margin-top:0">Clear today</button></div>`;
+  }
+  t.insertAdjacentHTML("beforeend",`<div class="note">${live?"Shared with everyone who has this page":"Saved on this phone only"}</div>`);
+}
+function spy(){const m=$("#menu"),c=$("#chips");if(!c)return;const off=c.offsetHeight+4;let cur=null;
+  for(const h of m.querySelectorAll("h3"))if(h.offsetTop-off<=m.scrollTop+2)cur=h.id;
+  c.querySelectorAll("button").forEach(b=>{const on="c-"+b.dataset.cat==cur;if(on&&!b.classList.contains("on"))c.scrollLeft=b.offsetLeft-20;b.classList.toggle("on",on)})}
+function change(id,dv,el){const n=Math.max(0,Math.min(20,(cart[id]||0)+dv));if(n)cart[id]=n;else delete cart[id];renderMenu();
+  if(dv>0){const b=$("#bar");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}
+  if($("#dishSheet").classList.contains("on"))openDish(id,true)}
+
+let openS=null;
+function sheet(id){closeS();openS=$(id);openS.classList.add("on");$("#mask").classList.add("on")}
+function closeS(){openS?.classList.remove("on");openS=null;$("#mask").classList.remove("on")}
+function openDish(id,keep){const d=byId[id],n=cart[id]||0;
+  $("#dishSheet").innerHTML=`<div class="big">${pic(d)}<button class="close" id="dClose" aria-label="Close">${X}</button></div><div class="sb" style="padding:0"><div class="dt"><h2>${d.name}</h2><div class="meta">${meta(d)}<span>· ${catName(d.cat)}</span></div><p>${d.desc}</p>${assets?`<button class="own" data-photo="${id}">Use my own photo</button>${photos[id]?`<button class="own" data-unphoto="${id}">Restore original</button>`:""}`:""}</div></div>
+  <div class="sf">${n?`${ctl(id)}<button class="btn wide" id="dDone">Done</button>`:`<button class="btn wide" data-inc="${id}">Add to picks</button>`}</div>`;
+  if(!keep)sheet("#dishSheet");
+}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2000)}
+function show(v){$("#tMenu").classList.toggle("on",v=="menu");$("#tToday").classList.toggle("on",v=="today");$("#menu").hidden=v!="menu";$("#today").hidden=v!="today";
+  $("#bar").style.visibility=v=="menu"?"":"hidden";if(v=="today")renderToday()}
+
+async function saveDay(next){next=clean(next);if(live)await db.doc("days/"+KEY).set({items:next,updated:Date.now()});day=next;ls.set("hk.day."+KEY,day);renderToday()}
+async function confirmCart(){if(!count(cart))return;const next={...day};for(const k in cart)next[k]=(next[k]||0)+cart[k];
+  const b=$("#confirm");b.disabled=true;
+  try{await saveDay(next);cart={};renderMenu();closeS();show("today");toast("Added to today's menu")}
+  catch(e){toast(e&&e.code=="invalid_argument"?"Ask the owner to share this page with you as a Contributor":"Couldn't save. Try again.")}
+  b.disabled=false}
+let armed=null;
+document.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;const s=t.dataset;
+  if(s.inc)change(s.inc,1);else if(s.dec)change(s.dec,-1);
+  else if(s.open)openDish(s.open);
+  else if(s.cat){const h=$("#c-"+s.cat),m=$("#menu");m.scrollTo({top:h.offsetTop-$("#chips").offsetHeight,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+  else if(s.rm){const n={...day};delete n[s.rm];try{await saveDay(n)}catch{toast("Couldn't save. Try again.")}}
+  else if(s.photo){$("#file").dataset.id=s.photo;$("#file").click()}
+  else if(s.unphoto)savePhoto(s.unphoto,null);
+  else switch(t.id){
+    case"tMenu":case"goMenu":show("menu");break;case"tToday":show("today");break;
+    case"bar":sheet("#cartSheet");break;case"back":case"dClose":case"dDone":closeS();break;
+    case"clr":cart={};renderMenu();closeS();break;case"confirm":confirmCart();break;
+    case"clearDay":if(armed!="day"){armed="day";t.textContent="Tap again to clear";setTimeout(()=>{if(armed=="day"){armed=null;renderToday()}},2500)}else{armed=null;try{await saveDay({})}catch{toast("Couldn't save. Try again.")}}break;
+  }
+});
+$("#mask").addEventListener("click",closeS);
+$("#menu").addEventListener("scroll",spy,{passive:true});
+$("#file").addEventListener("change",async e=>{const f=e.target.files[0],id=e.target.dataset.id;e.target.value="";if(!f||!assets)return;
+  toast("Uploading…");try{const r=await assets.upload(f);await savePhoto(id,r.id);toast("Photo updated")}catch{toast("Upload failed. Try again.")}});
+async function savePhoto(id,aid){const next={...photos};if(aid)next[id]=aid;else delete next[id];
+  try{await db.doc("photos/all").set(next);photos=next;renderMenu();renderToday();openDish(id,true)}catch{toast("Couldn't save")}}
+
+renderMenu();renderToday();
+(async()=>{
+  if(!window.claude||!claude.use)return;
+  try{db=await claude.use("db")}catch{db=null}
+  if(!db)return;live=true;renderToday();
+  const timer=setTimeout(()=>toast("Can't reach today's menu yet. Retrying…"),10000);
+  db.doc("days/"+KEY).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(timer);day=clean(s.exists?(s.data().items||{}):{});renderToday()},()=>clearTimeout(timer));
+  db.doc("photos/all").onSnapshot(s=>{photos=s.exists?{...s.data()}:{};renderMenu();renderToday()},()=>{});
+  try{assets=await claude.use("assets")}catch{assets=null}
+})();
+}
+</script>
+</body>
+</html>
